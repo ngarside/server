@@ -4,10 +4,10 @@
 FROM docker.io/caddy:2.11.4-builder-alpine@sha256:7bac9be4072f7c4db2ccc7350750e0705004bf02da2ac7d96b1469ca4f28bb7c AS caddy
 RUN xcaddy build \
 	--with github.com/caddy-dns/cloudflare \
-	--with github.com/hslatman/caddy-crowdsec-bouncer/http
+	--with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.14.1
 
 # Install dependencies.
-FROM quay.io/fedora/fedora:44@sha256:9c2c477db931e075f334132360b2fd35d8c0b0ec9324a62d2dbf8ec6493cdab5
+FROM quay.io/fedora/fedora:44@sha256:0bcd9520960a6117fc458a2669c4ce40df328334edb48fa8d1b3e98510b2a24c
 HEALTHCHECK CMD ["/bin/true"]
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
 RUN <<EOF
