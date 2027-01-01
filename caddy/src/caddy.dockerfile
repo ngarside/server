@@ -3,7 +3,7 @@
 FROM docker.io/caddy:2.11.4-builder-alpine@sha256:7bac9be4072f7c4db2ccc7350750e0705004bf02da2ac7d96b1469ca4f28bb7c AS caddy
 RUN xcaddy build \
 	--with github.com/caddy-dns/cloudflare \
-	--with github.com/hslatman/caddy-crowdsec-bouncer/http
+	--with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.14.1
 RUN chmod ugo=rx /usr/bin/caddy
 
 FROM docker.io/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b AS headcheck
