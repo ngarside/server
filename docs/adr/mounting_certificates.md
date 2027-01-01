@@ -26,7 +26,7 @@ installed inside the container.
 This requires enabling the `container_read_certs` SELinux boolean to allow
 containers to read files labelled as `cert_t`.
 
-# <p align=center>Discounted Alternatives
+# <p align=center>Discarded Alternatives
 
 Baking certificates into the containers would bloat their size and require
 updates whenever certificates are added or removed.

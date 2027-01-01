@@ -50,7 +50,7 @@ incompatible changes are always limited to minor versions. It should therefore
 be safe to automerge all patch updates for container files (`*.container`) with
 versions `< 1.0.0`.
 
-# <p align=center>Containers (Calender Versioning)
+# <p align=center>Containers (Calendar Versioning)
 
 > Always automerge patch updates.
 
@@ -121,7 +121,7 @@ therefore safe to automerge minor updates for images based on Fedora.
 }
 ```
 
-While Fedora iteself utilises semantic versioning, the Fedora base images do not
+While Fedora itself utilises semantic versioning, the Fedora base images do not
 follow it correctly, in the sense that unstable major versions do not have any
 suffixes. This makes them indistinguishable from stable versions. Upgrading
 through major versions therefore needs to be explicitly disabled.
