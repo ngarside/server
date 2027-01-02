@@ -19,7 +19,7 @@ RUN patch s3api/auth_credentials.go < /tmp/credentials.patch
 RUN go install -ldflags '-linkmode external -extldflags -static'
 RUN strip /go/bin/weed
 
-FROM docker.io/curlimages/curl:8.21.0@sha256:7c12af72ceb38b7432ab85e1a265cff6ae58e06f95539d539b654f2cfa64bb13 AS curl
+FROM docker.io/curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c AS curl
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 USER 0
 RUN apk --no-cache add grep
