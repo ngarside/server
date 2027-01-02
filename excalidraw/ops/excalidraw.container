@@ -4,7 +4,7 @@
 AddCapability=CAP_NET_BIND_SERVICE
 ContainerName=excalidraw
 DropCapability=all
-Image=ghcr.io/ngarside/excalidraw:0.0.0.780@sha256:a3718c1a8c5719c86f8a1ddbff042d6c4a81d84d5bebc20f34724b833d955e48
+Image=ghcr.io/ngarside/excalidraw:0.0.0.976@sha256:77dc9927d2d7cc62a4e0cc2c74a9a5c438619ff1d29e6708dd9a341f7ae81f66
 Memory=512m
 Network=excalidraw.network:ip=10.18.0.2
 NoNewPrivileges=true
