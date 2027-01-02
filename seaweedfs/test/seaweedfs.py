@@ -18,7 +18,7 @@ def fixture():
 		f'{port}:80', '--pull', 'never', '--read-only', '--volume',
 		f'{dir}:/etc/seaweedfs:ro', f'ghcr.io/ngarside/seaweedfs:{tag}',
 		'server', '-s3', '-s3.config=/etc/seaweedfs/seaweedfs.json',
-		'-s3.port=80',
+		'-s3.port=80', '-s3.ip.bind=0.0.0.0',
 	])
 	for _ in range(10):
 		try:
