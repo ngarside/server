@@ -20,10 +20,9 @@ Secret=gitea_jwt_secret
 Secret=gitea_lfs_secret
 Secret=gitea_oidc_secret
 Secret=gitea_runner_token
-Secret=machine_domain_root
 Tmpfs=/tmp:mode=1777
 UserNS=auto:size=8
-Volume=/etc/gitea/server:/etc/gitea:ro
+Volume=%t/gitea-server/gitea.ini:/etc/gitea/gitea.ini:ro,Z
 Volume=/etc/pki/ca-trust/extracted/pem:/etc/pki/ca-trust/extracted/pem:ro
 Volume=/var/data/gitea/db:/opt/db:U,Z
 Volume=/var/data/gitea/git:/opt/git:U,Z
@@ -33,7 +32,15 @@ Volume=/var/data/gitea/work:/var/lib/gitea:U,Z
 [Service]
 CPUQuota=100%
 Restart=always
+RuntimeDirectory=gitea-server
+RuntimeDirectoryMode=0700
 TimeoutStartSec=900
+ExecStartPre=:/usr/bin/bash -euc '\
+    domain=$(podman secret inspect --showsecret --format "{{.SecretData}}" machine_domain_root); \
+    [[ $domain =~ ^[A-Za-z0-9.-]+$ ]] || { echo "Invalid machine_domain_root" >&2; exit 1; }; \
+    sed "s|@MACHINE_DOMAIN_ROOT@|$domain|" /etc/gitea/server/gitea.ini > "$1/gitea.ini.new"; \
+    chmod 0644 "$1/gitea.ini.new"; \
+    mv -f "$1/gitea.ini.new" "$1/gitea.ini"' _ %t/gitea-server
 ExecStartPre=mkdir --parents /var/data/gitea/db
 ExecStartPre=mkdir --parents /var/data/gitea/git
 ExecStartPre=mkdir --parents /var/data/gitea/lfs

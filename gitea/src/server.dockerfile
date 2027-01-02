@@ -12,15 +12,16 @@ FROM docker.io/gitea/gitea:1.27.2@sha256:d20286ca2b2e170fdf628e7231b8a31a3220ade
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 RUN gitea --version | grep -o "[0-9.]*" | { head -n 1; cat >/dev/null; } > /version
 
-FROM golang:1.26.6-alpine@sha256:af8d6740070b8906d12eae1c3e3ea0957fb63f492051ea05e354c38ef9fe88df as gitea-build
+FROM docker.io/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b AS gitea-release
+SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 COPY --from=gitea /version /version
-RUN apk --no-cache add build-base git pnpm
-RUN git clone https://github.com/go-gitea/gitea --branch "v$(cat /version)" --depth 1
-WORKDIR /go/gitea
-COPY /gitea/src/server.patch /tmp/server.patch
-RUN patch modules/setting/server.go < /tmp/server.patch
-RUN LDFLAGS='-extldflags -static' TAGS='bindata sqlite sqlite_unlock_notify' make build -j "$(nproc)"
-RUN strip /go/gitea/gitea
+RUN version="$(cat /version)" \
+    && asset="gitea-${version}-linux-amd64" \
+    && url="https://dl.gitea.com/gitea/${version}/${asset}" \
+    && wget "$url" "${url}.sha256" \
+    && sha256sum -c "${asset}.sha256" \
+    && mv "$asset" /gitea \
+    && chmod 0755 /gitea
 
 FROM docker.io/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b AS busybox
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
@@ -47,11 +48,6 @@ FROM docker.io/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86
 RUN wget https://github.com/pixelatedlabs/headcheck/releases/download/3.0.0/linux-x64.zip
 RUN unzip /linux-x64.zip
 
-FROM docker.io/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b AS local
-COPY gitea/src/server.sh /usr/bin/entrypoint
-COPY gitea/src/server.ini /etc/gitea/gitea.ini
-RUN chmod +x /usr/bin/entrypoint
-
 FROM docker.io/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b AS git-build
 COPY --from=git /version /version
 RUN apk --no-cache add alpine-sdk autoconf tcl-dev zlib-dev zlib-static
@@ -72,10 +68,9 @@ COPY --from=git-build /tmp/cp/ /usr/bin/
 COPY --from=headcheck /headcheck /usr/bin/headcheck
 COPY --from=busybox /usr/bin/busybox /usr/bin/busybox
 COPY --from=busybox /tmp/cp/ /usr/bin/
-COPY --from=gitea-build /go/gitea/gitea /usr/bin/gitea
-COPY --from=local /usr/bin/entrypoint /usr/bin/entrypoint
-COPY --from=local /etc/gitea/gitea.ini /etc/gitea/gitea.ini
-ENTRYPOINT ["/usr/bin/entrypoint"]
+COPY --from=gitea-release /gitea /usr/bin/gitea
+COPY gitea/src/server.ini /etc/gitea/gitea.ini
+ENTRYPOINT ["/usr/bin/gitea", "--config", "/etc/gitea/gitea.ini"]
 ENV GITEA_CUSTOM=/var/lib/gitea/custom
 ENV GITEA_I_AM_BEING_UNSAFE_RUNNING_AS_ROOT=true
 ENV GITEA_TEMP=/tmp/gitea
