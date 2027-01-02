@@ -27,7 +27,7 @@ Environment=AUTHENTIK_POSTGRESQL__PASSWORD=file:///run/secrets/authentik_postgre
 Environment=AUTHENTIK_POSTGRESQL__USER=authentik
 Environment=AUTHENTIK_SECRET_KEY=file:///run/secrets/authentik_internal_secret
 Exec=worker
-Image=ghcr.io/ngarside/authentik:2026.5.6.575@sha256:3050609712c1c3d32fd55b67238dfdf9533edc1d58572ce977bb5d17cb5bb59d
+Image=ghcr.io/ngarside/authentik:2026.11.1.905@sha256:e24b0da88436142d2a0eec805546a13f4d495b7ed423cd3cb7ac8937a81f33fe
 Memory=4g
 Network=authentik_internal.network:ip=10.7.0.5
 NoNewPrivileges=true
