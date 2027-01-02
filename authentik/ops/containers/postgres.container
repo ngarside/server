@@ -12,7 +12,7 @@ Environment=POSTGRES_DB=authentik
 Environment=POSTGRES_INITDB_ARGS=--data-checksums
 Environment=POSTGRES_PASSWORD_FILE=/run/secrets/authentik_postgres_password
 Environment=POSTGRES_USER=authentik
-Image=ghcr.io/ngarside/postgres:18.6.757@sha256:8145f773610efb759fe3f7a14dedfd5061202b422440480b0112ece68ccc5dd6
+Image=ghcr.io/ngarside/postgres:18.6.908@sha256:12bd33216feab512a6a1bf49734fb28b9da9db1d0c92060fa844a51d486c980e
 Memory=4g
 Network=authentik_internal.network:ip=10.7.0.3
 NoNewPrivileges=true
