@@ -7,7 +7,7 @@
 
 FROM docker.io/opencloudeu/opencloud-rolling:7.4.0@sha256:e9df43040866c3587daae47af68bc3c412026bc99614686bf6869bdc72c52526 AS opencloud
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
-USER root
+USER 0
 WORKDIR /
 RUN apk --no-cache add grep
 RUN (opencloud version || true) | grep -oP '(?<=Version: )\S*' > /version
