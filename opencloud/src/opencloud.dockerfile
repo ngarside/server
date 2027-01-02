@@ -5,7 +5,7 @@
 # image is still referenced to support automated dependency updates.
 # https://github.com/opencloud-eu/opencloud/tree/main/services/thumbnails
 
-FROM docker.io/opencloudeu/opencloud-rolling:7.4.0@sha256:e9df43040866c3587daae47af68bc3c412026bc99614686bf6869bdc72c52526 AS opencloud
+FROM docker.io/opencloudeu/opencloud-rolling:9.3.0@sha256:2d3d00e9715293da453c06a5120624eb502fc78ecfe82226da6cb56ff0963278 AS opencloud
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 USER 0
 WORKDIR /
