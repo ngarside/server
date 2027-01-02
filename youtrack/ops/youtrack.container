@@ -3,7 +3,7 @@
 [Container]
 ContainerName=youtrack
 DropCapability=all
-Image=docker.io/jetbrains/youtrack:2026.2.18194@sha256:6d20ac0cb1a92e00c86db70549cdeb3dc0090dc8fddaefdeeca60a89d3153fcd
+Image=docker.io/jetbrains/youtrack:2026.3.22800@sha256:bccf79d4c19bc60cfb1ceca46d6464f1068098242113342e02137072b68597b7
 Memory=4g
 Network=youtrack.network:ip=10.9.0.2
 NoNewPrivileges=true
