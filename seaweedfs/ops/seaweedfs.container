@@ -4,7 +4,7 @@
 ContainerName=seaweedfs
 DropCapability=all
 Exec=server -dir=/var/lib/seaweedfs -s3 -s3.config=/etc/seaweedfs/seaweedfs.json -s3.port=80
-Image=ghcr.io/ngarside/seaweedfs:4.41.1256@sha256:85e9ed0c14d55b67f9172bc08af26a3450d985481238c795bace6e43ac3393db
+Image=ghcr.io/ngarside/seaweedfs:4.41.1552@sha256:04acef938dcc0003715d8b25e546f549546c017a257fd9d0b5b34002e66807de
 Memory=4g
 Network=seaweedfs.network:ip=10.21.0.2
 NoNewPrivileges=true
