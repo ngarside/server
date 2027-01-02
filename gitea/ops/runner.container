@@ -8,7 +8,7 @@ Requires=gitea_server.container
 ContainerName=gitea_runner
 DropCapability=all
 Environment=GITEA_RUNNER_REGISTRATION_TOKEN_FILE=/run/secrets/gitea_runner_token
-Image=ghcr.io/ngarside/gitea-runner:0.6.1.1077@sha256:4ce2188fb75076caeae3ed5305f5a8edc8fc0cdc89403e93886ca1ef2351763a
+Image=ghcr.io/ngarside/gitea-runner:0.6.1.1325@sha256:f7e01a7784c828ccda119b6f7a9d67148735c51b441ccc1cb45a69baca6b6aa4
 Memory=4g
 Network=gitea_server.network:ip=10.14.0.4
 NoNewPrivileges=true
