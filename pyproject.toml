@@ -4,7 +4,7 @@
 dependencies = [
 	"boto3==1.43.71",
 	"dnspython==2.8.0",
-	"psycopg[binary]==3.3.4",
+	"psycopg[binary]==3.3.11",
 	"pytest==9.1.1",
 	"python-dotenv==1.2.2",
 	"redis==8.1.0",
