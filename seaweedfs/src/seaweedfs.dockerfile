@@ -6,7 +6,7 @@
 
 FROM docker.io/chrislusf/seaweedfs:4.41@sha256:43b768cd62b00d132439cda881b93fd1adebf1b315e996e794087743821d771d AS seaweedfs
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
-USER root
+USER 0
 RUN weed version 2>&1 | awk 'NR==1{print $3}' > /version
 
 FROM golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa as build
@@ -21,7 +21,7 @@ RUN strip /go/bin/weed
 
 FROM docker.io/curlimages/curl:8.21.0@sha256:7c12af72ceb38b7432ab85e1a265cff6ae58e06f95539d539b654f2cfa64bb13 AS curl
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
-USER root
+USER 0
 RUN apk --no-cache add grep
 RUN curl --version | grep -oP '(?<=curl )\S+' > /version
 
