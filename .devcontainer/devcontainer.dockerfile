@@ -7,7 +7,7 @@ RUN xcaddy build \
 	--with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.14.1
 
 # Install dependencies.
-FROM quay.io/fedora/fedora:44@sha256:0bcd9520960a6117fc458a2669c4ce40df328334edb48fa8d1b3e98510b2a24c
+FROM quay.io/fedora/fedora:44@sha256:66cf78ac89ce2b750694c62f099a678108d75965e3f2c84b6a640c0831c27bf1
 HEALTHCHECK CMD ["/bin/true"]
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
 RUN <<EOF
