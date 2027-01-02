@@ -6,7 +6,7 @@ ContainerName=opencloud
 DropCapability=all
 Environment=PROXY_HTTP_ADDR=0.0.0.0:80
 Environment=PROXY_TLS=false
-Image=ghcr.io/ngarside/opencloud:7.4.0.775@sha256:7d36c965fa538a407ef95daa45a08a42df30915bd051445da307a666300686cd
+Image=ghcr.io/ngarside/opencloud:7.4.0.1041@sha256:55d404d24697096e1937e50608e05ce100144049686d6c5f0ddd878ce8985c71
 Memory=4g
 Network=opencloud.network:ip=10.17.0.2
 NoNewPrivileges=true
